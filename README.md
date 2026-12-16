@@ -1,61 +1,49 @@
-# The Corridor
+# 더 코리더 (The Corridor 한글판)
 
-[![CI](https://github.com/joeychilson/the-corridor/actions/workflows/ci.yml/badge.svg)](https://github.com/joeychilson/the-corridor/actions/workflows/ci.yml)
-[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+영화 *올드보이*의 복도 액션에서 영감을 받은, 끝없이 이어지는 복도를 뚫고 나가는 브라우저 격투 게임의 한국어판입니다. 복도는 끝나지 않습니다. 얼마나 멀리 가는지가 전부입니다. 마구잡이 연타로는 멀리 못 갑니다. 모든 공격은 먼저 색을 보여줍니다. 빨강은 패리, 보라는 대시로 통과, 황금 라인은 옆으로 피하세요. 다섯 번째 웨이브마다 각자 한 가지씩 특기를 가진 보스가 기다립니다.
 
-An endless beat 'em up for the browser, inspired by the hallway fight in *Oldboy*. Play it at
-[corridorfight.com](https://corridorfight.com).
+**[브라우저에서 플레이하기](https://sigco3111.github.io/the-corridor/)** · 원작: [joeychilson/the-corridor](https://github.com/joeychilson/the-corridor) · 원본 README: [README.en.md](README.en.md)
 
-<img src=".github/screenshots/midnight-club.jpg" width="800" alt="The fighter in the red jacket lands the fourteenth hit of a combo in the neon-lit Midnight Club while three more men in suits wait their turn">
+![한글판 타이틀 화면](docs/screenshot-title.png)
 
-The hallway never ends; you just see how far you can get. Button mashing won't take you far. Every attack shows its
-color first: parry red, dash through violet, step out of a gold lane. Every fifth wave belongs to a boss with one trick
-of his own.
+키보드와 마우스, 게임패드, 터치를 지원하며 WebGL 2가 되는 모든 브라우저에서 동작합니다. 계정이 없고 최고 기록은 브라우저에만 저장됩니다.
 
-It works with a keyboard and mouse, a gamepad or touch, in any browser with WebGL 2. There are no accounts, and your
-best run is saved only in your browser. The site counts visits with Cloudflare Web Analytics.
+## 조작
 
-## Controls
+| | 키보드와 마우스 | 게임패드 |
+| --- | --- | --- |
+| 이동 | WASD 또는 방향키 | 스틱 |
+| 펀치 (누르고 있으면 콤보) | J 또는 클릭 | X |
+| 킥 | K 또는 Shift | Y |
+| 패리 (누르고 있으면 가드) | L 또는 오른쪽 클릭 | RB |
+| 대시 | Space | A |
+| 잡기 · 아이템 줍기 | E | B |
+| 호랑이 돌진 (열기 최대 시) | F | RT |
+| 주머니 사용 | 1, 2 | LB, LT |
+| 일시정지 | Esc | Start |
 
-|                                | Keyboard and mouse | Gamepad |
-| ------------------------------ | ------------------ | ------- |
-| Move                           | WASD or arrows     | Stick   |
-| Punch (hold to combo)          | J or click         | X       |
-| Kick                           | K or Shift         | Y       |
-| Parry (hold to guard)          | L or right click   | RB      |
-| Dash                           | Space              | A       |
-| Grab, or take an item          | E                  | B       |
-| Tiger rush (when heat is full) | F                  | RT      |
-| Use a pocket                   | 1, 2               | LB, LT  |
-| Pause                          | Esc                | Start   |
+연결 기술은 게임 내 조작법 화면에 나옵니다.
 
-The Controls screen lists the moves you can chain from these.
+## 한글화 내용
 
-## Building
+- 타이틀·HUD·조작법·결과 화면, 리플레이 UI, 보상 카드(회복/기술/도전), 웨이브 콜아웃, 오류·로딩 메시지를 한국어로 번역했습니다.
+- 보스와 구역 이름을 한글로 표기했습니다. 원작에 이미 있던 한국 모티프(박수무당, 싸움, 수금원 등 한글 요소)는 살려서, 보스 소개는 한글 이름 주표기 + 영문 부기로 바꿨습니다.
+- 배운 기술(플라잉 니, 여진, 방향 전환 등 9종), 무기(발톱 망치, 강관, 야구 배트, 사시미 칼, 소주병), 아이템(응급처치, 강철 붕대, 서지, 플래시 카메라) 이름과 설명을 한국어로 옮겼습니다.
+- 빌드 검증: 타입 검사(tsc)와 프로덕션 빌드 통과. 브라우저에서 실제로 플레이해 타이틀·인게임 HUD·결과 화면의 한글 렌더링을 확인했습니다(데스크톱 환경, 터치 레이아웃은 미검증).
 
-Needs [mise](https://mise.jdx.dev).
+![한글판 결과 화면](docs/screenshot-result.png)
+
+## 빌드
+
+[mise](https://mise.jdx.dev)가 필요합니다.
 
 ```
-mise run dev        # play it locally, with live reload
-mise run verify     # type check, tests and build
-mise run preview    # the built game on Cloudflare's local server
-mise run balance    # bots play seeded runs, to check difficulty
-mise run bench      # frame time and texture memory (CHROMIUM=path to a Chromium binary)
-mise run release    # build and deploy to corridorfight.com
+mise run dev        # 로컬 플레이, 라이브 리로드
+mise run verify     # 타입 검사, 테스트, 빌드
 ```
 
-The music and recorded effects aren't in this repository, because their license doesn't allow sharing them as files. A
-build from here plays fine without them, with simpler sounds.
+또는 npm으로 `npm ci && npm run build`(산출물은 `dist/`, 완전 정적)로 빌드할 수 있습니다.
 
-It's plain TypeScript and WebGL 2, with no game engine or framework. The fight runs at a fixed 120 steps a
-second and is fully deterministic, which is how replays work: they're just the recorded inputs, played again.
+## 라이선스·크레딧
 
-## Credits
-
-The art is painted with Google's Nano Banana 3, and [the prompts are here](art/prompts.md). Music and sound effects
-were created in collaboration with [ElevenLabs](https://elevenlabs.io). [THIRD_PARTY.md](THIRD_PARTY.md) covers the
-audio and the font.
-
-## License
-
-[MIT](LICENSE), except the files listed in [THIRD_PARTY.md](THIRD_PARTY.md).
+이 프로젝트의 코드와 아트는 [MIT License](LICENSE)입니다. 음악과 효과음(코드로 실시간 합성)과 서드파티 표기는 [THIRD_PARTY.md](THIRD_PARTY.md)를 참고하세요. 음성은 HaelDB의 CC0 사운드를 사용합니다.
