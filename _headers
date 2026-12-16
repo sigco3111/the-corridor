@@ -1,0 +1,9 @@
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  X-Frame-Options: DENY
+
+# Names are content-hashed, but this also covers a 404 under /assets/, which a browser would
+# otherwise keep for good if a deploy were caught halfway. After an hour it only asks again.
+/assets/*
+  Cache-Control: public, max-age=3600
