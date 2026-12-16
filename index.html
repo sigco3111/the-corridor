@@ -1,13 +1,13 @@
 <!doctype html>
-<html lang="en">
+<html lang="ko">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="theme-color" content="#090c0e" />
-    <title>The Corridor / Endless Beat ’Em Up</title>
+    <title>더 코리더 / 끝없는 벨트 스크롤 액션</title>
     <meta
       name="description"
-      content="Fight your way down an endless hallway in a single, unbroken side-scrolling brawl. Play free in your browser with keyboard and mouse or touch controls."
+      content="끝없는 복도를 한 번의 끊기지 않는 사이드 스크롤 격투로 뚫고 나가세요. 키보드와 마우스 또는 터치로 브라우저에서 무료로 플레이하세요."
     />
     <link rel="canonical" href="https://corridorfight.com/" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
@@ -16,10 +16,10 @@
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="The Corridor" />
     <meta property="og:url" content="https://corridorfight.com/" />
-    <meta property="og:title" content="The Corridor / Endless Beat ’Em Up" />
+    <meta property="og:title" content="더 코리더 / 끝없는 벨트 스크롤 액션" />
     <meta
       property="og:description"
-      content="Fight your way down an endless hallway in a single, unbroken side-scrolling brawl."
+      content="끝없는 복도를 한 번의 끊기지 않는 사이드 스크롤 격투로 뚫고 나가세요."
     />
     <meta property="og:image" content="https://corridorfight.com/the-corridor.jpg" />
     <meta property="og:image:type" content="image/jpeg" />
@@ -27,18 +27,18 @@
     <meta property="og:image:height" content="630" />
     <meta
       property="og:image:alt"
-      content="The Corridor. A fighter in a red tiger jacket faces five men approaching down a neon-lit hallway."
+      content="더 코리더. 붉은 호랑이 재킷의 격투가가 네온 복도에서 다가오는 다섯 명과 맞섭니다."
     />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="The Corridor / Endless Beat ’Em Up" />
+    <meta name="twitter:title" content="더 코리더 / 끝없는 벨트 스크롤 액션" />
     <meta
       name="twitter:description"
-      content="Fight your way down an endless hallway in a single, unbroken side-scrolling brawl."
+      content="끝없는 복도를 한 번의 끊기지 않는 사이드 스크롤 격투로 뚫고 나가세요."
     />
     <meta name="twitter:image" content="https://corridorfight.com/the-corridor.jpg" />
     <meta
       name="twitter:image:alt"
-      content="The Corridor. A fighter in a red tiger jacket faces five men approaching down a neon-lit hallway."
+      content="더 코리더. 붉은 호랑이 재킷의 격투가가 네온 복도에서 다가오는 다섯 명과 맞섭니다."
     />
     <script type="application/ld+json">
       {
@@ -88,7 +88,7 @@
       <symbol id="pauseIcon" viewBox="0 0 24 24"><path d="M8 5v14m8-14v14" stroke-width="4" /></symbol>
     </svg>
     <main>
-      <canvas id="stage" aria-label="The Corridor, an endless side-scrolling street fight"></canvas>
+      <canvas id="stage" aria-label="더 코리더, 끝없는 사이드 스크롤 격투"></canvas>
       <div id="shade"></div>
       <section id="menu">
         <div id="cover"><div id="glow"></div></div>
@@ -98,16 +98,16 @@
           <button id="start" class="primary">
             <svg viewBox="0 0 26 22">
               <path fill="currentColor" stroke="none" d="M0 2h7l6 9-9 9h-7l9-9zm11 0h7l6 9-9 9H8l9-9z" /></svg
-            ><span>Start run</span><kbd>Enter</kbd>
+            ><span>런 시작</span><kbd>Enter</kbd>
           </button>
           <button class="controls">
-            <svg><use href="#gamepad" /></svg>Controls
+            <svg><use href="#gamepad" /></svg>조작법
           </button>
         </div>
         <div class="record">
-          <svg><use href="#trophy" /></svg>Best run <b id="best">0 m</b>
+          <svg><use href="#trophy" /></svg>최고 기록 <b id="best">0 m</b>
         </div>
-        <a id="source" href="https://github.com/joeychilson/the-corridor" target="_blank" rel="noopener" aria-label="Source on GitHub">
+        <a id="source" href="https://github.com/joeychilson/the-corridor" target="_blank" rel="noopener" aria-label="GitHub 소스">
           <svg><use href="#github" /></svg>
         </a>
       </section>
@@ -129,12 +129,12 @@
         <div id="call"></div>
         <div id="hint"></div>
         <div class="bag">
-          <button aria-label="Use first pocket"><kbd>1</kbd></button
-          ><button aria-label="Use second pocket"><kbd>2</kbd></button><span id="buff"></span>
+          <button aria-label="첫 번째 주머니 사용"><kbd>1</kbd></button
+          ><button aria-label="두 번째 주머니 사용"><kbd>2</kbd></button><span id="buff"></span>
         </div>
-        <section id="route" aria-label="Checkpoint rewards" hidden>
+        <section id="route" aria-label="체크포인트 보상" hidden>
           <header>
-            <span id="checkpoint"></span><button id="skip">Skip reward <kbd>0</kbd></button>
+            <span id="checkpoint"></span><button id="skip">보상 건너뛰기 <kbd>0</kbd></button>
           </header>
           <div id="doors"></div>
         </section>
@@ -144,24 +144,24 @@
         </div>
       </section>
       <section id="cinema" hidden>
-        <span id="reelTitle">Replay</span><span id="timecode"></span>
-        <input type="range" id="film" min="0" step="1" aria-label="Replay position" />
-        <button id="prev" aria-label="Previous frame">‹</button>
-        <button id="playback">Pause</button>
-        <button id="next" aria-label="Next frame">›</button>
-        <button id="clean" title="Tap the footage to restore controls">Hide UI</button>
-        <button id="export">Save clip</button>
-        <button id="rate" aria-label="Change replay speed">Auto</button>
-        <button id="back">Back <kbd>Esc</kbd></button>
+        <span id="reelTitle">리플레이</span><span id="timecode"></span>
+        <input type="range" id="film" min="0" step="1" aria-label="리플레이 위치" />
+        <button id="prev" aria-label="이전 프레임">‹</button>
+        <button id="playback">일시정지</button>
+        <button id="next" aria-label="다음 프레임">›</button>
+        <button id="clean" title="영상을 탭하면 조작이 돌아옵니다">UI 숨기기</button>
+        <button id="export">클립 저장</button>
+        <button id="rate" aria-label="리플레이 속도 변경">자동</button>
+        <button id="back">뒤로 <kbd>Esc</kbd></button>
       </section>
       <div id="tools">
-        <button id="audio" aria-label="Toggle sound (M)">
+        <button id="audio" aria-label="소리 켜기/끄기 (M)>
           <svg><use href="#volume" /></svg>
         </button>
-        <button id="full" aria-label="Toggle fullscreen">
+        <button id="full" aria-label="전체 화면 전환">
           <svg><use href="#expand" /></svg>
         </button>
-        <button id="pause" aria-label="Pause (Escape)" hidden>
+        <button id="pause" aria-label="일시정지 (Escape)" hidden>
           <svg><use href="#pauseIcon" /></svg>
         </button>
       </div>
@@ -170,61 +170,61 @@
           <div id="record"></div>
           <h2 id="result"></h2>
           <div id="stats">
-            <span>Distance<strong id="meters"></strong></span>
-            <span>Knockouts<strong id="kos"></strong></span>
-            <span>Best chain<strong id="combo"></strong></span>
-            <span>Time<strong id="elapsed"></strong></span>
+            <span>거리<strong id="meters"></strong></span>
+            <span>넉아웃<strong id="kos"></strong></span>
+            <span>최고 연타<strong id="combo"></strong></span>
+            <span>시간<strong id="elapsed"></strong></span>
           </div>
           <div id="skills"></div>
           <button class="primary" id="resume"></button>
           <div id="replays" role="group" aria-labelledby="replaysLabel">
-            <div id="replaysLabel">Replays</div>
+            <div id="replaysLabel">리플레이</div>
             <div class="exchanges">
-              <button id="highlight">Best exchange</button>
-              <button id="watch" aria-keyshortcuts="R" title="Last exchange (R)">Last exchange</button>
-              <button id="fullRun">Full run</button>
+              <button id="highlight">최고의 교환</button>
+              <button id="watch" aria-keyshortcuts="R" title="마지막 교환 (R)">마지막 교환</button>
+              <button id="fullRun">전체 런</button>
             </div>
           </div>
           <footer>
             <button class="controls">
-              <svg><use href="#gamepad" /></svg>Controls
+              <svg><use href="#gamepad" /></svg>조작법
             </button>
             <button id="gore" aria-pressed="true"><svg><use href="#drop" /></svg>Blood <b aria-hidden="true">On</b></button>
             <button id="quit">
-              <svg viewBox="0 0 24 24"><path d="M3 10 12 3l9 7v11h-6v-7H9v7H3Z" /></svg>Title screen
+              <svg viewBox="0 0 24 24"><path d="M3 10 12 3l9 7v11h-6v-7H9v7H3Z" /></svg>타이틀 화면
             </button>
           </footer>
         </div>
       </section>
       <section id="manual" class="modal" hidden>
         <div>
-          <button class="close" aria-label="Close controls">
+          <button class="close" aria-label="조작법 닫기">
             <svg><use href="#close" /></svg>
           </button>
-          <h2>Controls</h2>
+          <h2>조작법</h2>
           <div class="sheet">
             <dl id="keys">
-              <dt>Move</dt><dd></dd>
-              <dt>Punch <small>hold to combo</small></dt><dd></dd>
-              <dt>Kick</dt><dd></dd>
-              <dt>Parry <small>hold to guard</small></dt><dd></dd>
-              <dt>Dash</dt><dd></dd>
-              <dt>Grab · take</dt><dd></dd>
-              <dt>Tiger rush <small>full heat</small></dt><dd></dd>
-              <dt>Pockets</dt><dd></dd>
-              <dt>Pause · mute</dt><dd></dd>
+              <dt>이동</dt><dd></dd>
+              <dt>펀치 <small>누르고 있으면 콤보</small></dt><dd></dd>
+              <dt>킥</dt><dd></dd>
+              <dt>패리 <small>누르고 있으면 가드</small></dt><dd></dd>
+              <dt>대시</dt><dd></dd>
+              <dt>잡기 · 줍기</dt><dd></dd>
+              <dt>호랑이 돌진 <small>열기 최대</small></dt><dd></dd>
+              <dt>주머니</dt><dd></dd>
+              <dt>일시정지 · 음소거</dt><dd></dd>
             </dl>
             <dl id="moves">
-              <dt>Punch, punch, kick</dt><dd>Launch</dd>
-              <dt>Punch a launched man</dt><dd>Chase</dd>
-              <dt>Back + punch</dt><dd>Switch sides</dd>
-              <dt>Back + kick</dt><dd>Catch a pursuer</dd>
-              <dt>Grab, then punch · kick</dt><dd>Throw · slam</dd>
-              <dt>Dash on the flash</dt><dd>Break a hold</dd>
-              <dt>Armed, punch · kick</dt><dd>Swing · throw</dd>
-              <dt><i style="--c: var(--red)"></i>Red flash</dt><dd>Parry</dd>
-              <dt><i style="--c: #d93bff"></i>Violet flash</dt><dd>Dash through</dd>
-              <dt><i style="--c: var(--gold)"></i>Gold lane</dt><dd>Step aside</dd>
+              <dt>펀치, 펀치, 킥</dt><dd>띄우기</dd>
+              <dt>띄운 상대에게 펀치</dt><dd>추격</dd>
+              <dt>뒤 + 펀치</dt><dd>방향 전환</dd>
+              <dt>뒤 + 킥</dt><dd>추격자 잡기</dd>
+              <dt>잡은 뒤 펀치 · 킥</dt><dd>던지기 · 내려꽂기</dd>
+              <dt>섬광에 대시</dt><dd>잡기 풀기</dd>
+              <dt>무기 든 상태, 펀치 · 킥</dt><dd>휘두르기 · 던지기</dd>
+              <dt><i style="--c: var(--red)"></i>빨간 섬광</dt><dd>패리</dd>
+              <dt><i style="--c: #d93bff"></i>보라 섬광</dt><dd>대시로 통과</dd>
+              <dt><i style="--c: var(--gold)"></i>황금 라인</dt><dd>옆으로 피하기</dd>
             </dl>
           </div>
         </div>

@@ -47,6 +47,7 @@ const portraits = import.meta.glob<string>('../assets/art/portraits/*.webp', {
   query: '?url',
   import: 'default',
 })
+const bossKr = (name: string) => name.replace('The Collector','수금원').replace('The Butcher','마장동 정육점').replace('The Baksu','박수무당').replace('The Warden','간수').replace('The Double','분신').replace('Second wind','재기의 바람')
 const cards: Record<Exclude<Boss['name'], 'The Double'>, [string, string]> = {
   'The Collector': ['collector', '수금원'],
   'The Butcher': ['butcher', '마장동 정육점'],
@@ -145,7 +146,7 @@ function resetInput() {
 function pick(index: number) {
   if (state === 'fight' && run.offer && !loading) input.choice = index
 }
-const doors = ['Recover', 'Technique', 'Challenge'].map((name, i) => {
+const doors = ['회복', '기술', '도전'].map((name, i) => {
   const button = document.createElement('button')
   button.innerHTML = `<i></i><kbd>${i + 1}</kbd><strong>${name}</strong><b></b><span></span>`
   button.onclick = () => pick(i)
@@ -159,18 +160,18 @@ function route() {
   const { health, heal } = run.wardenPrize
   const rewards = [
     h.hp === h.max
-      ? ['Iron wraps', '12 hits that strike harder, through armor and evasion.']
-      : ['First aid', 'Restore ' + Math.min(55, h.max - h.hp) + ' health.'],
+      ? ['강철 붕대', '12번의 공격이 더 강해지고 방어와 회피를 뚫습니다.']
+      : ['응급처치', '체력을 ' + Math.min(55, h.max - h.hp) + ' 회복합니다.'],
     run.lesson,
     [
       run.wardenWins ? 'Warden · ' + (run.wardenWins + 1) : 'The Warden',
-      'Win ' + run.lesson[0] + (health ? ', +' + health + ' max HP' : '') + ' and ' + heal + ' health.',
+      '승리 보상 ' + run.lesson[0] + (health ? ', 최대 HP +' + health : '') + ', 체력 ' + heal + ' 회복.',
     ],
   ]
   doors.forEach((button, i) => {
     if (!i) {
       button.classList.toggle('gloves', h.hp === h.max)
-      button.querySelector('strong')!.textContent = h.hp === h.max ? 'Equipment' : 'Recover'
+      button.querySelector('strong')!.textContent = h.hp === h.max ? '장비' : '회복'
     }
     button.querySelector('b')!.textContent = rewards[i][0]
     button.querySelector('span')!.textContent = rewards[i][1]
@@ -194,10 +195,10 @@ function watch(cut: Cut = 'last') {
       replay.slow = e.kind === 'wind' ? 0.72 : 0.34
     sound.impact(e, movie.run)
   }, cut)
-  label('reelTitle', cut === 'full' ? 'Full run' : cut === 'best' ? 'Best exchange' : 'Last exchange')
+  label('reelTitle', cut === 'full' ? '전체 런' : cut === 'best' ? '최고의 교환' : '마지막 교환')
   el('export').hidden = cut === 'full' || !stage.captureStream || !window.MediaRecorder
   replay = { movie, view, paused: false, slow: 0 }
-  label('playback', 'Pause')
+  label('playback', '일시정지')
   film.max = String(movie.length)
   enter('replay')
 }
@@ -235,7 +236,7 @@ function enter(s: State) {
   if (s === 'menu' || s === 'replay') el('shade').style.removeProperty('--edge')
   if (!panel.hidden) {
     const dead = s === 'dead'
-    label('result', dead ? 'Knocked out' : 'Paused')
+    label('result', dead ? '넉아웃' : '일시정지')
     panel.classList.toggle('defeat', dead)
     label(
       'record',
@@ -243,10 +244,10 @@ function enter(s: State) {
         String(run.wave).padStart(2, '0') +
         '    /    ' +
         (dead && Math.floor(run.farthest) > recordAtStart
-          ? 'New personal best'
-          : 'Best distance  ·  ' + Math.max(best, Math.floor(run.farthest)) + ' m'),
+          ? '새 개인 최고 기록'
+          : '최고 거리  ·  ' + Math.max(best, Math.floor(run.farthest)) + ' m'),
     )
-    el('highlight').title = 'Best exchange at ' + clock(reel.highlight)
+    el('highlight').title = '최고의 교환: ' + clock(reel.highlight)
     label('meters', Math.floor(run.farthest) + ' m')
     label('kos', String(run.kills))
     label('combo', String(run.longest))
@@ -258,7 +259,7 @@ function enter(s: State) {
         .map(([name, tip]) => (dead ? name : name + '  ·  ' + tip))
         .join(dead ? ' / ' : '\n'),
     )
-    label('resume', dead ? 'Run again' : 'Resume')
+    label('resume', dead ? '다시 도전' : '계속하기')
     save()
     el('resume').focus({ preventScroll: true })
   }
@@ -279,7 +280,7 @@ async function newRun() {
   try {
     if (!scene) {
       const g = new Graphics(stage)
-      const timeout = setTimeout(() => status('Loading the corridor…'), 240)
+      const timeout = setTimeout(() => status('복도를 불러오는 중…'), 240)
       try {
         await g.load()
       } finally {
@@ -322,7 +323,7 @@ async function newRun() {
     enter(state === 'dead' ? 'fight' : 'intro')
   } catch (e) {
     console.error(e)
-    status('Could not load the corridor. Check your connection and WebGL 2, then try again.')
+    status('복도를 불러올 수 없습니다. 연결과 WebGL 2를 확인하고 다시 시도하세요.')
   } finally {
     loading = false
   }
@@ -337,7 +338,7 @@ stage.addEventListener('webglcontextlost', (e) => {
   }
   if (state === 'fight' || state === 'intro') enter('pause')
   loading = true
-  status('Restoring graphics…')
+  status('그래픽 복구 중…')
 })
 stage.addEventListener('webglcontextrestored', async () => {
   try {
@@ -348,7 +349,7 @@ stage.addEventListener('webglcontextrestored', async () => {
     status()
     loading = false
   } catch {
-    status('Graphics recovery failed. Reload to play.')
+    status('그래픽 복구에 실패했습니다. 새로고침 해주세요.')
   }
 })
 
@@ -372,7 +373,7 @@ function paintChain(combo: number) {
   chain.classList.remove('over')
   chain.dataset.tier = String(tier)
   chain.style.setProperty('--grow', String(clamp((combo - 7) / 26)))
-  chain.innerHTML = `<b>${combo}</b> hits`
+  chain.innerHTML = `<b>${combo}</b> 연타`
   if (!grew || !tier || reduced) return
   const stepped = tier > before
   chain.animate(
@@ -398,10 +399,10 @@ function paintHUD() {
   const rival = el('rival'),
     entering = run.entrance > 0 ? run.leader?.boss : undefined
   if (entering && entering.name !== 'The Double' && rival.hidden) {
-    const [file, title] = cards[entering.name]
+    const [file] = cards[entering.name]
     rival.querySelector('img')!.src = portraits[`../assets/art/portraits/${file}.webp`]
-    rival.querySelector('strong')!.textContent = entering.name
-    rival.querySelector('span')!.textContent = title
+    rival.querySelector('strong')!.textContent = bossKr(entering.name)
+    rival.querySelector('span')!.textContent = entering.name
   }
   rival.hidden = !entering
   label('hp', String(h.hp))
@@ -410,7 +411,7 @@ function paintHUD() {
   const boss = el('boss')
   boss.hidden = !leader?.hp
   if (leader?.hp) {
-    label('district', (run.duel ? 'Warden' : leader.boss!.name) + (leader.enraged ? '   /   II' : '   /   I'))
+    label('district', (run.duel ? '간수' : bossKr(leader.boss!.name)) + (leader.enraged ? '   /   II' : '   /   I'))
     boss.classList.toggle('phase', leader.enraged)
     boss.style.setProperty('--hp', String(leader.hp / leader.max))
   } else label('district', district(h.x).name + (run.circuit ? '  /  ' + (run.circuit + 1) : ''))
@@ -422,11 +423,11 @@ function paintHUD() {
   paintChain(run.combo)
   const big = run.call === 'Second wind' || run.call === leader?.boss?.name || run.call.endsWith('  /  II')
   el('call').classList.toggle('small', !big)
-  label('call', !run.offer && run.callTime > 0 ? run.call : '')
-  label('context', run.grip ? 'Throw' : run.swapping ? 'Cancel' : near ? (free >= 0 ? 'Take' : 'Swap') : 'Grab')
+  label('call', !run.offer && run.callTime > 0 ? bossKr(run.call) : '')
+  label('context', run.grip ? '던지기' : run.swapping ? '취소' : near ? (free >= 0 ? '줍기' : '교체') : '잡기')
   label(
     'power',
-    run.rush ? 'Tiger rush  ×' + run.rush : run.heat >= 100 ? (device === 'touch' ? 'Rush ready' : '[' + legend[device][6][0] + '] Tiger rush') : '',
+    run.rush ? '호랑이 돌진  ×' + run.rush : run.heat >= 100 ? (device === 'touch' ? '돌진 준비됨' : '[' + legend[device][6][0] + '] 호랑이 돌진') : '',
   )
   let hint = run.hint
   if (device === 'pad') {
@@ -450,7 +451,7 @@ function paintHUD() {
   label(
     'buff',
     [
-      run.wind ? 'Heal on hit' : '',
+      run.wind ? '적중 시 회복' : '',
       run.armed ? arsenal[run.armed.kind].name + '  ·  ' + run.armed.uses : '',
       run.wraps ? run.wraps + ' wrapped hits' : '',
       run.surge > 0 ? Math.ceil(run.surge) + 's surge' : '',
@@ -552,7 +553,7 @@ function loop(now: number) {
     // Hold the clock until every attacker has a visible pose, and say so if it lasts.
     if (!run.foes.every((f) => drawable(f, scene.g))) {
       accum = 0
-      if ((held += dt) > 0.4) status('Loading…')
+      if ((held += dt) > 0.4) status('불러오는 중…')
     } else if (held) {
       held = 0
       status()
