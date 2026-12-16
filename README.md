@@ -46,4 +46,4 @@ mise run verify     # 타입 검사, 테스트, 빌드
 
 ## 라이선스·크레딧
 
-이 프로젝트의 코드와 아트는 [MIT License](LICENSE)입니다. 음악과 효과음(코드로 실시간 합성)과 서드파티 표기는 [THIRD_PARTY.md](THIRD_PARTY.md)를 참고하세요. 음성은 HaelDB의 CC0 사운드를 사용합니다.
+이 프로젝트의 코드와 아트는 [MIT License](LICENSE)입니다. 음악과 효과음은 코드로 실시간 합성되며(ElevenLabs 제작 파일은 원작 저장소에도 없음), 음성은 HaelDB의 CC0 사운드를 사용합니다. 자세한 서드파티 표기는 [THIRD_PARTY.md](THIRD_PARTY.md)를 참고하세요.
