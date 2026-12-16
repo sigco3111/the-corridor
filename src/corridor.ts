@@ -278,13 +278,13 @@ export class Street {
 
 // Each technique changes what a move does, never only how much.
 export const techniques = [
-  ['Flying knee', 'Punch during a dash to strike through the pack.'],
-  ['Aftershock', 'A launching kick sends a shockwave behind you.'],
-  ['Redirect', 'Hold left or right during a parry to aim the reversal. Each reversal restores 6 health.'],
-  ['Double time', 'Perfect slips refresh your dash and keep your combo alive.'],
-  ['Chain reaction', 'Domino impacts hit harder, travel farther and restore 8 heat.'],
-  ['Backbeat', 'Rear kicks stagger and build 12 heat.'],
-  ['Rebound', 'Chase a wall slam with a punch.'],
-  ['Relentless', 'A chase refreshes your dash and creates an opening.'],
-  ['Recovery', 'Tap guard while reeling to regain your feet early.'],
+  ['플라잉 니', '대시 중 펀치로 무리를 뚫고 공격합니다.'],
+  ['여진', '띄우는 킥이 뒤로 충격파를 보냅니다.'],
+  ['방향 전환', '패리 중 좌우를 눌러 반격 방향을 정합니다. 반격마다 체력을 6 회복합니다.'],
+  ['더블 타임', '완벽한 회피가 대시를 충전하고 콤보를 이어줍니다.'],
+  ['연쇄 반응', '도미노 충돌이 더 강해지고 멀리 날아가며 열기를 8 회복합니다.'],
+  ['백비트', '후방 킥이 비틀거리게 하고 열기를 12 쌓습니다.'],
+  ['리바운드', '벽에 부딪힌 상대를 펀치로 추격합니다.'],
+  ['끈질김', '추격이 대시를 충전하고 빈틈을 만듭니다.'],
+  ['회복', '비틀거릴 때 가드를 탭해 빨리 일어납니다.'],
 ] as const

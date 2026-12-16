@@ -47,7 +47,20 @@ const portraits = import.meta.glob<string>('../assets/art/portraits/*.webp', {
   query: '?url',
   import: 'default',
 })
-const bossKr = (name: string) => name.replace('The Collector','수금원').replace('The Butcher','마장동 정육점').replace('The Baksu','박수무당').replace('The Warden','간수').replace('The Double','분신').replace('Second wind','재기의 바람')
+const callKr: Record<string, string> = {
+    'The Collector': '수금원', 'The Butcher': '마장동 정육점', 'The Baksu': '박수무당', 'The Warden': '간수',
+    'The Double': '분신', 'Second wind': '재기의 바람', 'Last fall': '마지막 추락', 'Treated': '치료됨',
+    'The crush': '인파 압박', 'Stunned': '기절', 'Shatter': '산산조각', 'Splintered': '조각남',
+    'Full health': '체력 최대', 'Flash!': '섬광!', 'Armor': '방어구', 'Remembered': '기억함',
+    'Switchback': '방향 전환', 'Wraps torn': '붕대 찢어짐', 'Disarmed': '무장 해제', 'Breakout': '탈출',
+    'Perfect slip': '완벽한 회피', 'Winded': '숨 고름', 'Intercept': '요격', 'Feint': '페인트',
+    'Reversal': '반격', 'Guard broken': '가드 붕괴', 'Bleeding  ·  First aid stops it': '출혈 · 응급처치로 멈춥니다',
+  }
+  const bossKr = (name: string) => callKr[name.replace(/  \/  II$/, '')] !== undefined && name.replace(/  \/  II$/, '') === name
+    ? callKr[name]
+    : name.replace(/  \/  II$/, '') in callKr
+      ? callKr[name.replace(/  \/  II$/, '')] + '  /  II'
+      : name
 const cards: Record<Exclude<Boss['name'], 'The Double'>, [string, string]> = {
   'The Collector': ['collector', '수금원'],
   'The Butcher': ['butcher', '마장동 정육점'],

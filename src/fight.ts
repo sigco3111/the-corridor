@@ -84,16 +84,16 @@ export type Cue =
 export type Impact = { role?: Role; x: number; y: number; z: number; dir: number; kind: Cue; arm?: Arm }
 // Bosses whose hits open a bleeding wound, like the knife man's.
 const bladed = new Set(['The Collector', 'The Butcher', 'The Baksu'])
-export const items = ['First aid', 'Iron wraps', 'Surge', 'Flash camera'] as const
+export const items = ['응급처치', '강철 붕대', '서지', '플래시 카메라'] as const
 // Pickups for the hero. A weapon turns punch into a swing that no one can slip and kick into a throw
 // that breaks any windup, but it wears out, cannot grab, and a heavy hit knocks it loose.
 // `sweep` is how many men one swing can catch; `crush` breaks the bouncer's guard.
 export const arsenal = {
-  hammer: { name: 'Claw hammer', uses: 24, damage: 30, reach: 1.5, time: 0.3, contact: 0.11, sweep: 1, crush: true, thrown: 46, sound: 'clang' },
-  pipe: { name: 'Steel pipe', uses: 12, damage: 27, reach: 1.8, time: 0.4, contact: 0.15, sweep: 2, crush: true, thrown: 38, sound: 'clang' },
-  bat: { name: 'Baseball bat', uses: 9, damage: 25, reach: 1.85, time: 0.42, contact: 0.16, sweep: 3, crush: false, thrown: 34, sound: 'whack' },
-  sashimi: { name: 'Sashimi knife', uses: 12, damage: 18, reach: 1.35, time: 0.22, contact: 0.07, sweep: 1, crush: false, thrown: 42, sound: 'thud' },
-  soju: { name: 'Soju bottle', uses: 1, damage: 38, reach: 1.4, time: 0.32, contact: 0.11, sweep: 1, crush: false, thrown: 36, sound: 'smash' },
+  hammer: { name: '발톱 망치', uses: 24, damage: 30, reach: 1.5, time: 0.3, contact: 0.11, sweep: 1, crush: true, thrown: 46, sound: 'clang' },
+  pipe: { name: '강관', uses: 12, damage: 27, reach: 1.8, time: 0.4, contact: 0.15, sweep: 2, crush: true, thrown: 38, sound: 'clang' },
+  bat: { name: '야구 배트', uses: 9, damage: 25, reach: 1.85, time: 0.42, contact: 0.16, sweep: 3, crush: false, thrown: 34, sound: 'whack' },
+  sashimi: { name: '사시미 칼', uses: 12, damage: 18, reach: 1.35, time: 0.22, contact: 0.07, sweep: 1, crush: false, thrown: 42, sound: 'thud' },
+  soju: { name: '소주병', uses: 1, damage: 38, reach: 1.4, time: 0.32, contact: 0.11, sweep: 1, crush: false, thrown: 36, sound: 'smash' },
 } as const
 export type Arm = keyof typeof arsenal
 type Held = { kind: Arm; uses: number }
@@ -101,16 +101,16 @@ type Loose = Held & { x: number; z: number }
 type Flight = Held & { x: number; y: number; z: number; vx: number; dir: number; age: number }
 // Which weapons each district leaves lying around. The hammer waits in the hotel, as it did for Dae-su.
 const armory: Record<string, readonly Arm[]> = {
-  Underground: ['pipe', 'bat', 'soju'],
-  'Closed Ward': ['pipe', 'sashimi'],
-  'Midnight Club': ['soju', 'bat', 'sashimi'],
-  Skybridge: ['pipe', 'bat'],
-  'Grand Hotel': ['hammer', 'soju'],
-  'Pressure Works': ['pipe', 'bat'],
-  Flashover: ['pipe', 'bat'],
-  'The Other Side': ['hammer', 'sashimi', 'soju'],
+  '지하': ['pipe', 'bat', 'soju'],
+  '폐쇄 병동': ['pipe', 'sashimi'],
+  '심야 클럽': ['soju', 'bat', 'sashimi'],
+  '스카이브리지': ['pipe', 'bat'],
+  '그랜드 호텔': ['hammer', 'soju'],
+  '압력 공장': ['pipe', 'bat'],
+  '플래시오버': ['pipe', 'bat'],
+  '저편': ['hammer', 'sashimi', 'soju'],
 }
-export const uses = ['+35 HP', '8 boosted hits', '8s slow motion', '3 blinding flashes']
+export const uses = ['HP +35', '강화 공격 8회', '8초 슬로모션', '눈부신 섬광 3회']
 type Pocket = { item: number; charges: number }
 type Role = 'hero' | Enemy
 type Hit = 'light' | 'launch' | 'collision' | 'armor'
@@ -593,7 +593,7 @@ export class Run {
   }
   get lesson() {
     const k = this.nextSkill
-    return k < 0 ? ['Reprieve', 'Restore Second Wind or gain 100 heat.'] : techniques[k]
+    return k < 0 ? ['숨 돌리기', '재기의 바람을 회복하거나 열기 100을 얻습니다.'] : techniques[k]
   }
   private learn() {
     const k = this.nextSkill
@@ -768,7 +768,7 @@ export class Run {
     if (crush) this.spawn(this.left + spacing, 0.38)
     // From the third wave about half the fights leave a weapon on the floor ahead.
     const roll = hash(this.street.seed + this.wave * 71)
-    const stock = armory[this.area.name] ?? armory.Underground
+    const stock = armory[this.area.name] ?? armory['지하']
     if (this.wave >= 3 && roll % 100 < 45 && this.arms.length < 3) {
       const kind = stock[(roll >>> 7) % stock.length]
       const at = clamp(x + 1.6 + ((roll >>> 11) % 16) / 10, this.left + 0.4, this.right - 0.4)
@@ -996,7 +996,7 @@ export class Run {
       f.vx = f.dir * 1.8
       if (f.hp) f.length = 0.65
     }
-    if (f.hp && this.trained.has('Rebound')) this.launched = f
+    if (f.hp && this.trained.has('리바운드')) this.launched = f
   }
   private environment(dt: number) {
     const h = this.hero
@@ -1307,7 +1307,7 @@ export class Run {
         this.immune = 0.33
       }
     }
-    if (rear && this.trained.has('Backbeat')) {
+    if (rear && this.trained.has('백비트')) {
       this.heat = Math.min(100, this.heat + 12)
       const f = contacts[0]
       if (f.hp && !f.committed && f.move !== 'arrive') f.start('stagger', 0.94)
@@ -1324,7 +1324,7 @@ export class Run {
       f.vx = h.dir * 11.8
       if (f.launch) f.chain = 3
       this.freeze = 0.09
-      if (this.trained.has('Relentless')) {
+      if (this.trained.has('끈질김')) {
         this.dodge = this.winded = 0
         this.opening = 0.7
       }
@@ -1337,7 +1337,7 @@ export class Run {
       this.freeze = 0.124
       this.emit('finish', contacts[0], 1.3, h.dir)
     }
-    if (this.heavy && this.trained.has('Aftershock')) {
+    if (this.heavy && this.trained.has('여진')) {
       for (const f of this.foes)
         if (f.hp && (f.x - h.x) * h.dir < -0.16 && Math.abs(f.x - h.x) < 2.7) this.hurt(f, 31, -h.dir, 'launch')
     }
@@ -1406,7 +1406,7 @@ export class Run {
     this.armed = undefined
     const h = this.hero
     this.cue({ kind: 'snap', x: h.x + h.dir * 0.7, y: 1.2, z: h.z, dir: h.dir, arm: held.kind })
-    this.say(held.kind === 'soju' ? 'Shattered' : arsenal[held.kind].name + ' broke', 0.7)
+    this.say(held.kind === 'soju' ? 'Shattered' : arsenal[held.kind].name + ' 부서짐', 0.7)
   }
   private release() {
     const h = this.hero,
@@ -1577,7 +1577,7 @@ export class Run {
       h.start('idle')
     }
     if (h.move === 'hurt') {
-      if (!this.trained.has('Recovery') || h.time < 0.06 || !i.take('guard')) return
+      if (!this.trained.has('회복') || h.time < 0.06 || !i.take('guard')) return
       h.start('guard')
       h.vx = 0
     }
@@ -1628,7 +1628,7 @@ export class Run {
         slip.start('strike', 0.19)
         slip.second = true
         slip.vx = slip.dir * clamp((Math.abs(slip.x - h.x) - 1.26) * 16, 0, 24)
-        if (this.trained.has('Double time')) this.comboTime = 2.25
+        if (this.trained.has('더블 타임')) this.comboTime = 2.25
         this.opening = 0.87
         this.say('Perfect slip')
         if (slip.threat === 'break') this.mastery.slip++
@@ -1637,7 +1637,7 @@ export class Run {
         this.emit('slip')
       }
       h.vx = 0
-      this.dodge = slip && this.trained.has('Double time') ? 0 : slip ? 0.48 : 0.74
+      this.dodge = slip && this.trained.has('더블 타임') ? 0 : slip ? 0.48 : 0.74
       this.winded = slip || !this.inCombat ? 0 : recovery
       if (h.stumbled) {
         this.say('Winded', 0.5)
@@ -1648,7 +1648,7 @@ export class Run {
       }
     }
     if (h.move === 'dash') {
-      if (this.trained.has('Flying knee') && !this.armed && !h.stumbled && i.take('jab')) {
+      if (this.trained.has('플라잉 니') && !this.armed && !h.stumbled && i.take('jab')) {
         this.attack(true, h.dir, true, this.nearest(h.dir))
         return
       }
@@ -1786,11 +1786,11 @@ export class Run {
     }
     if (guard && h.time <= parryWindow) {
       h.strain = 0
-      if (this.trained.has('Redirect')) h.hp = Math.min(h.max, h.hp + 6)
+      if (this.trained.has('방향 전환')) h.hp = Math.min(h.max, h.hp + 6)
       h.dir = -f.dir
       h.start('cross', 0.23)
       h.time = 0.078
-      if (this.aim && this.trained.has('Redirect') && this.aim !== h.dir) {
+      if (this.aim && this.trained.has('방향 전환') && this.aim !== h.dir) {
         h.dir = this.aim
         f.x = clamp(h.x + h.dir * 0.8, this.left, this.right)
       }
@@ -1913,12 +1913,12 @@ export class Run {
           continue
         const links = f.chain
         const dir = Math.sign(f.vx)
-        this.hurt(other, this.trained.has('Chain reaction') ? 37 : 29, dir, 'collision')
+        this.hurt(other, this.trained.has('연쇄 반응') ? 37 : 29, dir, 'collision')
         other.chain = links - 1
-        other.vx = dir * (this.trained.has('Chain reaction') ? 12 : 9)
+        other.vx = dir * (this.trained.has('연쇄 반응') ? 12 : 9)
         f.chain = 0
         this.emit('domino', other)
-        if (this.trained.has('Chain reaction')) this.heat = Math.min(100, this.heat + 8)
+        if (this.trained.has('연쇄 반응')) this.heat = Math.min(100, this.heat + 8)
         break
       }
     }
@@ -2245,7 +2245,7 @@ export class Run {
         this.wardenWins++
         h.max += health
         h.hp = Math.min(h.max, h.hp + heal)
-        this.say(this.learn() + (health ? '   +' + health + ' max HP' : ''), 1.35)
+        this.say(this.learn() + (health ? '   최대 HP +' + health : ''), 1.35)
         this.checkpoint += sectorLength
         this.resumeWalk()
         this.emit('go')
