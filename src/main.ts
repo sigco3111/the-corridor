@@ -73,7 +73,7 @@ try {
 } catch {}
 function paintGore() {
   el('gore').setAttribute('aria-pressed', String(Gore.enabled))
-  el('gore').querySelector('b')!.textContent = Gore.enabled ? 'On' : 'Off'
+  el('gore').querySelector('b')!.textContent = Gore.enabled ? 'ON' : 'OFF'
 }
 paintGore()
 type State = 'menu' | 'intro' | 'fight' | 'pause' | 'dead' | 'replay'
@@ -253,7 +253,7 @@ function enter(s: State) {
     panel.classList.toggle('defeat', dead)
     label(
       'record',
-      'Wave ' +
+      '웨이브 ' +
         String(run.wave).padStart(2, '0') +
         '    /    ' +
         (dead && Math.floor(run.farthest) > recordAtStart
